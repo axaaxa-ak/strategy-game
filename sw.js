@@ -1,5 +1,5 @@
 /* Eucronia offline cache */
-const CACHE='eucronia-v1';
+const CACHE='eucronia-3.97';
 const CORE=['./','index.html','MapChart_Map.svg','era-1936.js','era-1939.js','era-1944.js','era-1914.js','era-2000.js','era-1453.js','era-free.js','https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap'];
 self.addEventListener('install',function(e){e.waitUntil((async function(){var c=await caches.open(CACHE);for(var i=0;i<CORE.length;i++){try{await c.add(new Request(CORE[i],{cache:'reload'}));}catch(err){}}await self.skipWaiting();})());});
 self.addEventListener('activate',function(e){e.waitUntil((async function(){var ks=await caches.keys();await Promise.all(ks.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));await self.clients.claim();})());});
